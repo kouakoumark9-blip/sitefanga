@@ -8,6 +8,10 @@ import { devisSchema, type DevisInput } from "@/lib/devis-schema";
 import { projectTypes, projectTypeLabels, type ProjectType } from "@/data/services";
 import { trackEvent } from "@/lib/analytics";
 import { whatsappLink } from "@/lib/whatsapp";
+import { withBase } from "@/lib/site";
+
+/** Build GitHub Pages : pas d'API, la demande est préparée dans WhatsApp. */
+const STATIC_MODE = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 import { PREFILL_EVENT } from "./QuoteLink";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -44,6 +48,7 @@ function buildWhatsAppMessage(v: Partial<DevisInput>): string {
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [serverMessage, setServerMessage] = useState("");
+  const [sentWaLink, setSentWaLink] = useState("");
 
   const {
     register,
@@ -77,6 +82,14 @@ export function ContactForm() {
   const onSubmit = async (data: DevisInput) => {
     setStatus("sending");
     setServerMessage("");
+    if (STATIC_MODE) {
+      trackEvent("generate_lead", { method: "whatsapp-statique", project_type: data.projectType });
+      setSentWaLink(whatsappLink(buildWhatsAppMessage(data)));
+      setServerMessage("Votre demande est prête. Appuyez sur le bouton ci-dessous : WhatsApp s'ouvre avec le message déjà rédigé, il ne reste qu'à l'envoyer.");
+      setStatus("success");
+      reset(defaults as DevisInput);
+      return;
+    }
     try {
       const res = await fetch("/api/devis", {
         method: "POST",
@@ -112,9 +125,15 @@ export function ContactForm() {
         <CheckCircle2 className="mx-auto size-14 text-whatsapp" aria-hidden="true" />
         <h3 className="mt-4 text-2xl font-bold text-ink">Demande envoyée</h3>
         <p className="mt-2 text-slate-700">{serverMessage}</p>
+        {sentWaLink && (
+          <a href={sentWaLink} target="_blank" rel="noopener noreferrer" data-track-place="formulaire" className="mt-5 inline-flex items-center justify-center gap-2 bg-whatsapp px-6 py-3.5 font-bold text-white hover:bg-whatsapp-dark">
+            <MessageCircle className="size-5" aria-hidden="true" />
+            Ouvrir WhatsApp
+          </a>
+        )}
         <button
           type="button"
-          onClick={() => setStatus("idle")}
+          onClick={() => { setStatus("idle"); setSentWaLink(""); }}
           className="mt-6 rounded-lg bg-brand px-6 py-3 font-bold text-white hover:bg-brand-dark"
         >
           Faire une nouvelle demande
@@ -246,7 +265,7 @@ export function ContactForm() {
             />
             <label htmlFor="consent" className="text-sm text-slate-800">
               J&apos;accepte que FANGA GROUP utilise ces informations pour répondre à ma demande de devis, conformément à la{" "}
-              <a href="/politique-de-confidentialite" className="font-bold text-brand underline">politique de confidentialité</a>. *
+              <a href={withBase("/politique-de-confidentialite/")} className="font-bold text-brand underline">politique de confidentialité</a>. *
             </label>
           </div>
           {errors.consent && <p id="consent-error" className={errorText}><TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{errors.consent.message}</p>}

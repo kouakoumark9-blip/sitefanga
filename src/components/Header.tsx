@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { company } from "@/data/company";
-import { navLinks } from "@/lib/site";
+import { navLinks, withBase } from "@/lib/site";
 import { Logo } from "./Logo";
 
 /** Header sticky : bloc logo coloré à gauche, navigation sur fond blanc, CTA à droite, burger accessible en mobile. */
@@ -48,7 +48,7 @@ export function Header() {
           <ul className="flex items-center gap-1">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="rounded-lg px-3 py-2 text-sm font-bold uppercase tracking-wide text-slate-700 hover:text-brand">
+                <a href={withBase(link.href)} className="rounded-lg px-3 py-2 text-sm font-bold uppercase tracking-wide text-slate-700 hover:text-brand">
                   {link.label}
                 </a>
               </li>
@@ -85,7 +85,7 @@ export function Header() {
             <ul className="divide-y divide-slate-200">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} onClick={close} className="block px-2 py-4 text-lg font-bold text-ink hover:text-brand">
+                  <a href={withBase(link.href)} onClick={close} className="block px-2 py-4 text-lg font-bold text-ink hover:text-brand">
                     {link.label}
                   </a>
                 </li>

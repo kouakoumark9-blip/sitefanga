@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { company } from "@/data/company";
-import { navLinks } from "@/lib/site";
+import { navLinks, withBase } from "@/lib/site";
 import { Logo } from "./Logo";
 import { FacebookIcon, TikTokIcon } from "./Icons";
 
@@ -25,7 +25,7 @@ export function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="underline-offset-4 hover:underline">{l.label}</a>
+                <a href={withBase(l.href)} className="underline-offset-4 hover:underline">{l.label}</a>
               </li>
             ))}
           </ul>
@@ -76,8 +76,8 @@ export function Footer() {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-sm text-blue-100 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 FANGA GROUP</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
-            <li><a href="/mentions-legales" className="underline-offset-4 hover:underline">Mentions légales</a></li>
-            <li><a href="/politique-de-confidentialite" className="underline-offset-4 hover:underline">Politique de confidentialité</a></li>
+            <li><a href={withBase("/mentions-legales/")} className="underline-offset-4 hover:underline">Mentions légales</a></li>
+            <li><a href={withBase("/politique-de-confidentialite/")} className="underline-offset-4 hover:underline">Politique de confidentialité</a></li>
           </ul>
         </div>
       </div>

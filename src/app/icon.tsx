@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 
 /** Favicon généré : « F » blanc sur bleu royal, accent orange. */
 export default function Icon() {

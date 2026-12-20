@@ -3,6 +3,7 @@ import { ImageResponse } from "next/og";
 export const alt = "FANGA GROUP – Bâtiment & Travaux Publics à Abidjan";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 
 /** Image de partage (Open Graph) générée au build. */
 export default function OgImage() {
