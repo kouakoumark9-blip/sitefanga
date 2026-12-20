@@ -10,16 +10,16 @@ export const services = [
   },
   {
     id: "travaux-publics",
-    image: "/realisations/travaux-publics-route.webp", // TODO: photo réelle
-    imageAlt: "Travaux publics : aménagement de voirie à Abidjan",
+    image: "/services/travaux-publics.webp",
+    imageAlt: "Pelleteuse et pose de canalisations d'assainissement dans une tranchée",
     title: "Travaux publics",
     pitch:
       "Voiries, terrassements et assainissement.",
   },
   {
     id: "genie-civil",
-    image: "/realisations/genie-civil-ouvrage.webp", // TODO: photo réelle
-    imageAlt: "Ouvrage de génie civil en béton armé",
+    image: "/services/genie-civil.webp",
+    imageAlt: "Ingénieure en génie civil avec casque, gilet et plans sur un chantier",
     title: "Génie civil",
     pitch:
       "Fondations, béton armé et ouvrages d'art.",
