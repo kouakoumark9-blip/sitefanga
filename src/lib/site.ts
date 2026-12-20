@@ -10,7 +10,8 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
 
 export const navLinks = [
   { href: "/#accueil", label: "Accueil" },
-  { href: "/#services", label: "Services" },
-  { href: "/#realisations", label: "Réalisations" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#apropos", label: "Qui sommes-nous ?" },
+  { href: "/#services", label: "Nos services" },
+  { href: "/#realisations", label: "Nos réalisations" },
+  { href: "/#contact", label: "Contacts" },
 ] as const;

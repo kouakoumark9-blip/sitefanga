@@ -1,4 +1,3 @@
-import { TopBar } from "./TopBar";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -8,7 +7,6 @@ import { ScrollToTop } from "./ScrollToTop";
 export function LegalLayout({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <>
-      <TopBar />
       <Header />
       <main className="bg-surface">
         <div className="mx-auto max-w-3xl px-4 py-14 sm:py-20">

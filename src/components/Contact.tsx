@@ -6,16 +6,12 @@ import { Reveal } from "./Reveal";
 import { SectionHeading } from "./Section";
 import { WhatsAppIcon } from "./Icons";
 
-const { lat, lon } = company.address.mapCenter;
-// Carte OpenStreetMap intégrée : aucune clé d'API requise.
-const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${lon - 0.012},${lat - 0.008},${lon + 0.012},${lat + 0.008}&layer=mapnik&marker=${lat},${lon}`;
-const mapLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
 
 export function Contact() {
   return (
     <section id="contact" className="bg-surface py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading title="Demander un devis" />
+        <SectionHeading title="Contacts" />
 
         <div className="grid gap-8 lg:grid-cols-5">
           <Reveal className="space-y-6 lg:col-span-2" >
@@ -90,20 +86,6 @@ export function Contact() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-lg bg-white shadow-sm">
-              <iframe
-                title="Carte : FANGA GROUP, Cocody Angré, Abidjan"
-                src={mapSrc}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-64 w-full border-0"
-              />
-              <p className="p-3 text-sm">
-                <a href={mapLink} target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline">
-                  Agrandir la carte
-                </a>
-              </p>
-            </div>
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-3">

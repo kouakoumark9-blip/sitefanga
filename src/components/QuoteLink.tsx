@@ -6,18 +6,28 @@ import type { ProjectType } from "@/data/services";
 export const PREFILL_EVENT = "fanga:prefill-project";
 
 /**
- * Lien « Demander un devis » d'une carte de service.
- * Reste un vrai lien (#contact) sans JavaScript ; avec JS, il préremplit en plus le formulaire.
+ * Lien vers le formulaire de devis. Reste un vrai lien (#contact) sans JavaScript ;
+ * avec JS, il préremplit en plus le type de projet.
  */
-export function QuoteLink({ projectType, className, icon }: { projectType: ProjectType; className?: string; icon?: React.ReactNode }) {
+export function QuoteLink({
+  projectType,
+  className,
+  children = "Demander un devis",
+  ariaLabel,
+}: {
+  projectType: ProjectType;
+  className?: string;
+  children?: React.ReactNode;
+  ariaLabel?: string;
+}) {
   return (
     <a
       href="#contact"
       className={className}
+      aria-label={ariaLabel}
       onClick={() => window.dispatchEvent(new CustomEvent(PREFILL_EVENT, { detail: projectType }))}
     >
-      {icon}
-      Demander un devis
+      {children}
     </a>
   );
 }

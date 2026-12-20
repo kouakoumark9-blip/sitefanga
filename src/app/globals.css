@@ -16,11 +16,13 @@
   --color-accent: #fec841; /* jaune du casque : texte noir dessus, 12:1 */
   --color-accent-soft: #ffd873;
   --color-accent-text: #8a5a00; /* jaune foncé lisible sur blanc, 5,9:1 */
+  --color-sky: #3e8fce; /* bleu clair du logo : titres (gros texte, 3,5:1) */
+  --color-sky-light: #8ccbf5; /* sur bleu foncé : 5:1 */
   --color-surface: #f8fafc;
   --color-whatsapp: #0f7a41;
   --color-whatsapp-dark: #0b5f32;
   --color-hazard: #fec841;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
   --font-display: var(--font-montserrat), system-ui, sans-serif;
 }
 

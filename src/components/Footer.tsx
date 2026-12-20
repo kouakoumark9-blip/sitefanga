@@ -8,8 +8,7 @@ export function Footer() {
   const { facebook, tiktok } = company.social;
   return (
     // pb-28 sur mobile : le bouton WhatsApp flottant ne masque jamais le bas du pied de page
-    <footer className="on-dark bg-ink pb-28 text-white sm:pb-0">
-      <div className="hazard-band" aria-hidden="true" />
+    <footer className="on-dark bg-navy pb-28 text-white sm:pb-0">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
         <div className="md:col-span-1">
           <span className="inline-block rounded-md bg-white px-3 py-2"><Logo className="h-12" /></span>

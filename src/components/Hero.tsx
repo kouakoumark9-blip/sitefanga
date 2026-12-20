@@ -1,45 +1,41 @@
 import Image from "next/image";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/whatsapp";
 
-/** Héro plein écran : photo à droite fondue dans un fond sombre, titre géant à gauche, CTA carrés. */
+/** Grand visuel plein écran, titre en majuscules aligné en bas à droite (mise en page du template). */
 export function Hero() {
   return (
-    <section id="accueil" className="relative isolate overflow-hidden bg-ink text-white on-dark">
-      <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-1/2">
-        <Image
-          src="/images/affiche-equipe.webp"
-          alt="Deux professionnels du BTP en casque et gilet de sécurité consultant un plan sur un chantier à Abidjan"
-          fill
-          priority
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover object-top"
-        />
-        {/* Fondu vers le fond sombre : garantit la lisibilité du texte (AA) */}
-        <div className="absolute inset-0 bg-ink/80 lg:bg-gradient-to-r lg:from-ink lg:via-ink/0 lg:to-transparent lg:via-30%" aria-hidden="true" />
-      </div>
+    <section id="accueil" className="relative isolate flex min-h-[30rem] items-end overflow-hidden bg-ink text-white on-dark sm:min-h-[36rem] lg:h-[calc(100svh-6rem)] lg:max-h-[48rem]">
+      <Image
+        src="/images/hero-equipe.webp"
+        alt="Deux professionnels du BTP en casque et gilet de sécurité consultant un plan sur un chantier à Abidjan"
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover object-[50%_25%]"
+      />
+      {/* Voile bleuté + dégradé sombre en bas à droite : lisibilité du titre (AA) */}
+      <div className="absolute inset-0 -z-10 bg-brand/25 mix-blend-multiply" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/25 to-transparent" aria-hidden="true" />
 
-      <div className="mx-auto flex min-h-[32rem] max-w-6xl flex-col justify-center px-4 py-20 sm:min-h-[38rem] lg:min-h-[42rem]">
-        <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl">
-          Bâtissons l&apos;avenir d&apos;Abidjan avec <span className="text-accent">rigueur et expertise.</span>
+      <div className="mx-auto w-full max-w-6xl px-4 pb-14 text-right sm:pb-20">
+        <h1 className="font-bold uppercase leading-tight drop-shadow-lg">
+          <span className="block text-2xl sm:text-4xl">Bâtissons l&apos;avenir d&apos;Abidjan</span>
+          <span className="block text-3xl sm:text-5xl lg:text-6xl">avec rigueur et expertise.</span>
         </h1>
-        <p className="mt-6 max-w-lg text-lg text-slate-200">
-          Construction, rénovation, génie civil et travaux publics à Abidjan.
-        </p>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <a href="#contact" className="inline-flex items-center justify-center gap-2 bg-accent px-8 py-4 text-base font-bold text-ink hover:bg-accent-soft">
+        <div className="mt-6 flex flex-col items-end gap-3 sm:flex-row sm:justify-end">
+          <a href="#contact" className="inline-block bg-brand px-6 py-3 text-sm font-semibold uppercase hover:bg-brand-dark">
             Demander un devis
-            <ArrowUpRight className="size-5" aria-hidden="true" />
           </a>
           <a
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
             data-track-place="hero"
-            className="inline-flex items-center justify-center gap-2 bg-whatsapp px-8 py-4 text-base font-bold text-white hover:bg-whatsapp-dark"
+            className="inline-flex items-center gap-2 bg-whatsapp px-6 py-3 text-sm font-semibold uppercase hover:bg-whatsapp-dark"
           >
-            <MessageCircle className="size-5" aria-hidden="true" />
-            Discuter sur WhatsApp
+            <MessageCircle className="size-4" aria-hidden="true" />
+            WhatsApp
           </a>
         </div>
       </div>
