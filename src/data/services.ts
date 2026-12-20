@@ -34,8 +34,8 @@ export const services = [
   },
   {
     id: "etudes",
-    image: "/realisations/etudes-plans.webp", // TODO: photo réelle
-    imageAlt: "Plans et études techniques pour un projet BTP",
+    image: "/services/etudes-techniques.webp",
+    imageAlt: "Équipe de chantier étudiant des plans posés sur une table, casque jaune à côté",
     title: "Études techniques",
     pitch:
       "Plans, métrés et estimations en FCFA.",
