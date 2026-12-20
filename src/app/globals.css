@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* ───────── Charte FANGA GROUP (alignée sur l'affiche) ─────────
+   Contrastes WCAG AA vérifiés :
+   - blanc sur royal #1E44C8 = 7,7:1  · blanc sur navy #14308F = 11,4:1
+   - texte marine #0B1B4D sur orange #E8872A = 6,2:1 (le blanc sur orange n'atteint que 2,7:1 → interdit)
+   - orange en TEXTE sur fond clair : utiliser accent-text #B45309 (5,0:1)
+   - blanc sur vert WhatsApp #0F7A41 = 5,4:1 (seul vert autorisé du site) */
+@theme inline {
+  --color-royal: #1e44c8;
+  --color-navy: #14308f;
+  --color-ink: #0b1b4d;
+  --color-brand: #c2410c; /* blocs pleins + texte blanc : 5,2:1 */
+  --color-brand-dark: #9a3412;
+  --color-accent: #e8872a;
+  --color-accent-soft: #f5a25a;
+  --color-accent-text: #b45309;
+  --color-surface: #f8fafc;
+  --color-whatsapp: #0f7a41;
+  --color-whatsapp-dark: #0b5f32;
+  --color-hazard: #f5c400;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+}
+
+html {
+  scroll-padding-top: 5.5rem; /* hauteur du header sticky */
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: #fff;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Focus clavier visible, toujours (3:1 minimum). */
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.on-dark :focus-visible {
+  outline-color: #fff;
+}
+
+/* Bande de chantier jaune/noir (séparateur de sections). */
+.hazard-band {
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--color-hazard) 0 14px, #111827 14px 28px);
+}
+
+/* Motif diagonal discret rappelant l'affiche. */
+.diagonal-lines {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 22px);
+}
+
+/* Carte à bordure haute orange. */
+.card-top {
+  border-top: 4px solid var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
