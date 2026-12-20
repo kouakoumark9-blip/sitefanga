@@ -2,8 +2,8 @@
 export const services = [
   {
     id: "construction",
-    image: "/realisations/construction-immeuble.webp", // TODO: photo réelle
-    imageAlt: "Chantier de construction de bâtiment à Abidjan",
+    image: "/services/construction-batiments.webp",
+    imageAlt: "Maçon montant des murs en parpaings sur un chantier de construction de bâtiment",
     title: "Construction de bâtiments",
     pitch:
       "Villas, immeubles et bureaux, du gros œuvre aux finitions.",
