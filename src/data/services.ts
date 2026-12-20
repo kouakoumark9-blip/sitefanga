@@ -26,8 +26,8 @@ export const services = [
   },
   {
     id: "renovation",
-    image: "/realisations/renovation-facade.webp", // TODO: photo réelle
-    imageAlt: "Rénovation de façade avec échafaudage",
+    image: "/services/renovation.webp",
+    imageAlt: "Chantier de rénovation intérieure avec charpente apparente, gravats et échafaudage",
     title: "Réhabilitation et rénovation",
     pitch:
       "Reprise de structure, étanchéité et façades.",
