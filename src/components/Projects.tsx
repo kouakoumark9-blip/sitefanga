@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, MapPin, X, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import { projectCategories, projects, type ProjectCategory } from "@/data/projects";
 import { SectionHeading } from "./Section";
 
@@ -50,11 +50,7 @@ export function Projects() {
   return (
     <section id="realisations" className="bg-surface py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading
-          eyebrow="Réalisations"
-          title="Des chantiers qui parlent pour nous"
-          intro="Filtrez par type de travaux et touchez une photo pour l'agrandir."
-        />
+        <SectionHeading title="Nos réalisations" />
 
         <div role="group" aria-label="Filtrer les réalisations" className="mb-8 flex flex-wrap justify-center gap-2">
           {filters.map((f) => (
@@ -101,11 +97,6 @@ export function Projects() {
                 <div className="p-5">
                   <p className="text-xs font-bold uppercase tracking-wider text-accent-text">{p.category}</p>
                   <h3 className="mt-1 text-lg font-bold text-ink">{p.title}</h3>
-                  <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600">
-                    <MapPin className="size-4 shrink-0" aria-hidden="true" />
-                    {p.location}
-                  </p>
-                  <p className="mt-3 text-sm text-slate-700">{p.description}</p>
                 </div>
               </article>
             </li>

@@ -19,11 +19,7 @@ export function Services() {
   return (
     <section id="services" className="bg-surface py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading
-          eyebrow="Nos prestations"
-          title="Un seul partenaire pour tous vos projets BTP"
-          intro="Six domaines d'intervention, une même exigence : des ouvrages solides, des délais tenus et un prix clair dès le départ."
-        />
+        <SectionHeading title="Nos prestations" />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => {
             const Icon = icons[service.id];
@@ -33,7 +29,7 @@ export function Services() {
                   <article className="group flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-sm transition hover:shadow-lg">
                     <div className="flex flex-1 flex-col p-6 pb-4">
                       <h3 className="text-xl font-bold text-ink group-hover:text-brand">{service.title}</h3>
-                      <p className="mt-3 flex-1 text-slate-700">{service.pitch}</p>
+                      <p className="mt-2 flex-1 text-slate-700">{service.pitch}</p>
                       <QuoteLink
                         projectType={service.title}
                         className="mt-5 inline-flex items-center gap-3 font-bold text-ink hover:text-brand"

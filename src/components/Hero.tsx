@@ -20,15 +20,11 @@ export function Hero() {
       </div>
 
       <div className="mx-auto flex min-h-[32rem] max-w-6xl flex-col justify-center px-4 py-20 sm:min-h-[38rem] lg:min-h-[42rem]">
-        <p className="inline-block self-start rounded-full border border-white/40 px-4 py-1.5 text-sm font-semibold">
-          Cocody Angré · Abidjan, Côte d&apos;Ivoire
-        </p>
-        <h1 className="mt-6 max-w-2xl text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl">
+        <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl">
           Bâtissons l&apos;avenir d&apos;Abidjan avec <span className="text-accent">rigueur et expertise.</span>
         </h1>
         <p className="mt-6 max-w-lg text-lg text-slate-200">
-          Construction de bâtiments, rénovation, génie civil et travaux publics : FANGA GROUP vous accompagne de
-          l&apos;étude au chantier livré, avec un devis détaillé en FCFA et un suivi transparent.
+          Construction, rénovation, génie civil et travaux publics à Abidjan.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <a href="#contact" className="inline-flex items-center justify-center gap-2 bg-brand px-8 py-4 text-base font-bold text-white hover:bg-brand-dark">

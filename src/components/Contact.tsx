@@ -15,11 +15,7 @@ export function Contact() {
   return (
     <section id="contact" className="bg-surface py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading
-          eyebrow="Contact et devis"
-          title="Parlons de votre projet"
-          intro="Décrivez-nous votre besoin : nous revenons vers vous rapidement avec une proposition claire. Vous préférez parler ? Appelez-nous ou écrivez sur WhatsApp."
-        />
+        <SectionHeading title="Demander un devis" />
 
         <div className="grid gap-8 lg:grid-cols-5">
           <Reveal className="space-y-6 lg:col-span-2" >

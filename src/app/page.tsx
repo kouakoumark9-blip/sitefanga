@@ -1,11 +1,9 @@
 import { TopBar } from "@/components/TopBar";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Stats } from "@/components/Stats";
 import { Services } from "@/components/Services";
 import { Projects } from "@/components/Projects";
 import { WhyUs } from "@/components/WhyUs";
-import { Process } from "@/components/Process";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -26,13 +24,10 @@ export default function HomePage() {
       <Header />
       <main id="contenu">
         <Hero />
-        <Stats />
         <Services />
         <HazardBand />
         <Projects />
         <WhyUs />
-        <HazardBand />
-        <Process />
         <HazardBand />
         <Contact />
       </main>

@@ -6,7 +6,7 @@ export const services = [
     imageAlt: "Chantier de construction de bâtiment à Abidjan",
     title: "Construction de bâtiments",
     pitch:
-      "Villas, immeubles, bureaux : du terrassement aux finitions, nous construisons solide et dans les délais convenus.",
+      "Villas, immeubles et bureaux, du gros œuvre aux finitions.",
   },
   {
     id: "travaux-publics",
@@ -14,7 +14,7 @@ export const services = [
     imageAlt: "Travaux publics : aménagement de voirie à Abidjan",
     title: "Travaux publics",
     pitch:
-      "Voiries, terrassements, assainissement et aménagements extérieurs, exécutés avec rigueur et sécurité.",
+      "Voiries, terrassements et assainissement.",
   },
   {
     id: "genie-civil",
@@ -22,7 +22,7 @@ export const services = [
     imageAlt: "Ouvrage de génie civil en béton armé",
     title: "Génie civil",
     pitch:
-      "Fondations, ouvrages en béton armé, murs de soutènement : des structures durables, calculées pour le sol ivoirien.",
+      "Fondations, béton armé et ouvrages d'art.",
   },
   {
     id: "renovation",
@@ -30,7 +30,7 @@ export const services = [
     imageAlt: "Rénovation de façade avec échafaudage",
     title: "Réhabilitation et rénovation",
     pitch:
-      "Redonnez vie à vos bâtiments : reprise de structure, étanchéité, façades et remise aux normes, sans surprises.",
+      "Reprise de structure, étanchéité et façades.",
   },
   {
     id: "etudes",
@@ -38,7 +38,7 @@ export const services = [
     imageAlt: "Plans et études techniques pour un projet BTP",
     title: "Études techniques",
     pitch:
-      "Plans, métrés et estimations chiffrées en FCFA pour décider en connaissance de cause avant de lancer les travaux.",
+      "Plans, métrés et estimations en FCFA.",
   },
   {
     id: "divers",
@@ -46,7 +46,7 @@ export const services = [
     imageAlt: "Casque et équipements de chantier",
     title: "Divers",
     pitch:
-      "Un besoin lié au BTP qui ne rentre pas dans une case ? Décrivez-le-nous, nous étudions toute demande sérieuse.",
+      "Une autre demande liée au BTP ? Parlons-en.",
   },
 ] as const;
 
