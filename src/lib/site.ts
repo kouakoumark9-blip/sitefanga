@@ -12,6 +12,5 @@ export const navLinks = [
   { href: "/#accueil", label: "Accueil" },
   { href: "/#apropos", label: "Qui sommes-nous ?" },
   { href: "/#services", label: "Nos services" },
-  { href: "/#realisations", label: "Nos réalisations" },
   { href: "/#contact", label: "Contacts" },
 ] as const;
