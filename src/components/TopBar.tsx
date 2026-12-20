@@ -6,17 +6,17 @@ import { FacebookIcon, TikTokIcon } from "./Icons";
 export function TopBar() {
   const { facebook, tiktok } = company.social;
   return (
-    <div className="on-dark hidden bg-brand text-sm text-white md:block">
+    <div className="on-dark hidden bg-ink text-sm text-white md:block">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-2.5">
         <ul className="flex flex-wrap items-center gap-x-8 gap-y-1">
           <li>
             <a href={`tel:${company.phones[0].tel}`} data-track-place="topbar" className="flex items-center gap-2 font-semibold hover:underline">
-              <Phone className="size-4 text-white" aria-hidden="true" />
+              <Phone className="size-4 text-accent" aria-hidden="true" />
               {company.phones[0].display}
             </a>
           </li>
           <li className="flex items-center gap-2">
-            <MapPin className="size-4 text-white" aria-hidden="true" />
+            <MapPin className="size-4 text-accent" aria-hidden="true" />
             {company.address.street}, {company.address.locality}
           </li>
         </ul>

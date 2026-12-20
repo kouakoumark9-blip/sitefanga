@@ -283,7 +283,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-brand px-6 py-4 text-base font-bold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent px-6 py-4 text-base font-bold text-ink hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-70"
         >
           {status === "sending" ? (
             <><Loader2 className="size-5 animate-spin" aria-hidden="true" />Envoi en cours…</>

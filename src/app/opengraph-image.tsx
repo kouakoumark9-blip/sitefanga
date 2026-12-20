@@ -17,21 +17,21 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 70,
-          background: "linear-gradient(135deg,#14308F 0%,#0B1B4D 100%)",
+          background: "linear-gradient(135deg,#101114 0%,#1f2937 100%)",
           color: "#fff",
         }}
       >
-        <div style={{ display: "flex", height: 16, width: 260, background: "#F5C400" }} />
+        <div style={{ display: "flex", height: 16, width: 260, background: "#FEC841" }} />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 96, fontWeight: 800 }}>
-            FANGA&nbsp;<span style={{ color: "#E8872A" }}>GROUP</span>
+            FANGA&nbsp;<span style={{ color: "#FEC841" }}>GROUP</span>
           </div>
-          <div style={{ display: "flex", fontSize: 40, marginTop: 8, color: "#DBEAFE" }}>Bâtiment & Travaux Publics</div>
+          <div style={{ display: "flex", fontSize: 40, marginTop: 8, color: "#FFFFFF" }}>Bâtiment & Travaux Publics</div>
           <div style={{ display: "flex", fontSize: 32, marginTop: 36 }}>
             Construction · Génie civil · Rénovation · Abidjan
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#F5A25A" }}>Cocody Angré — Devis détaillé en FCFA</div>
+        <div style={{ display: "flex", fontSize: 28, color: "#FEC841" }}>Cocody Angré — Devis détaillé en FCFA</div>
       </div>
     ),
     size,

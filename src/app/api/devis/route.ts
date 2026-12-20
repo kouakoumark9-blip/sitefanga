@@ -72,7 +72,7 @@ export async function POST(request: Request) {
 
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#0f172a">
-      <h2 style="background:#14308F;color:#fff;padding:16px;margin:0">Nouvelle demande de devis</h2>
+      <h2 style="background:#3363AD;color:#fff;padding:16px;margin:0">Nouvelle demande de devis</h2>
       <table style="width:100%;border-collapse:collapse">
         ${rows
           .map(

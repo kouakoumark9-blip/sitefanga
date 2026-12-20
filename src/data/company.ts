@@ -15,7 +15,7 @@ export const company = {
   tagline: "Bâtiment & Travaux Publics",
   fullName: "FANGA GROUP – Bâtiment & Travaux Publics",
   /** Chemin du logo officiel déposé dans /public (ex. "/logo.svg"). Vide = marque provisoire. TODO: valeur réelle */
-  logoSrc: "",
+  logoSrc: "/logo.png",
   foundingYear: null as number | null, // TODO: valeur réelle (année de création)
 
   address: {

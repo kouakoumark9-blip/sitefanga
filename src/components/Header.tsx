@@ -34,17 +34,17 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white shadow-md">
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-stretch justify-between">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4">
         <Link
           prefetch={false}
           href="/#accueil"
           aria-label="FANGA GROUP – retour à l'accueil"
-          className="on-dark flex items-center bg-brand px-4 text-white sm:px-6"
+          className="flex items-center"
         >
-          <Logo onBrand />
+          <Logo />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden flex-1 items-center pl-6 lg:flex">
+        <nav aria-label="Navigation principale" className="hidden flex-1 items-center justify-center lg:flex">
           <ul className="flex items-center gap-1">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -56,11 +56,11 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2 px-4 lg:px-0">
+        <div className="flex items-center gap-2">
           <Link
             prefetch={false}
             href="/#contact"
-            className="hidden items-center gap-2 bg-brand px-6 py-4 text-sm font-bold text-white hover:bg-brand-dark sm:inline-flex"
+            className="hidden items-center gap-2 bg-accent px-6 py-3.5 text-sm font-bold text-ink hover:bg-accent-soft sm:inline-flex"
           >
             Demander un devis
             <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -80,7 +80,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div id="menu-mobile" ref={panelRef} className="fixed inset-x-0 top-[4.5rem] bottom-0 overflow-y-auto bg-white px-4 pb-8 pt-4 lg:hidden">
+        <div id="menu-mobile" ref={panelRef} className="fixed inset-x-0 top-20 bottom-0 overflow-y-auto bg-white px-4 pb-8 pt-4 lg:hidden">
           <nav aria-label="Menu mobile">
             <ul className="divide-y divide-slate-200">
               {navLinks.map((link) => (
@@ -92,7 +92,7 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <Link prefetch={false} href="/#contact" onClick={close} className="mt-6 block bg-brand px-4 py-3.5 text-center text-base font-bold text-white">
+          <Link prefetch={false} href="/#contact" onClick={close} className="mt-6 block bg-accent px-4 py-3.5 text-center text-base font-bold text-ink">
             Demander un devis
           </Link>
           <a
