@@ -42,8 +42,8 @@ export const services = [
   },
   {
     id: "divers",
-    image: "/realisations/divers-outils.webp", // TODO: photo réelle
-    imageAlt: "Casque et équipements de chantier",
+    image: "/services/divers.webp",
+    imageAlt: "Ouvrier casqué posant des hourdis et des armatures sur une dalle en chantier",
     title: "Divers",
     pitch:
       "Une autre demande liée au BTP ? Parlons-en.",
