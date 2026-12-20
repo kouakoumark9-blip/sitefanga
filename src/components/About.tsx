@@ -24,15 +24,16 @@ export function About() {
               Nous contacter
             </a>
           </Reveal>
-          <Reveal delay={0.1} className="relative aspect-[1024/991] overflow-hidden bg-white">
+          <Reveal delay={0.1} className="relative aspect-[1024/991] overflow-hidden bg-[#dde7f5]">
             <Image
               src="/images/equipe.webp"
               alt="L'équipe FANGA GROUP"
               fill
               loading="lazy"
               sizes="(min-width: 1024px) 560px, 100vw"
-              className="object-contain"
+              className="object-cover object-top mix-blend-multiply"
             />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[12%] border-t-4 border-accent bg-navy" />
           </Reveal>
         </div>
       </div>
