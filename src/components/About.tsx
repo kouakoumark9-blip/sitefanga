@@ -24,20 +24,15 @@ export function About() {
               Nous contacter
             </a>
           </Reveal>
-          <Reveal delay={0.1} className="relative aspect-[4/3] overflow-hidden">
+          <Reveal delay={0.1} className="relative aspect-[1024/991] overflow-hidden bg-white">
             <Image
-              src="/realisations/construction-immeuble.webp"
-              alt="Immeuble en construction à Abidjan"
+              src="/images/equipe.webp"
+              alt="L'équipe FANGA GROUP"
               fill
               loading="lazy"
               sizes="(min-width: 1024px) 560px, 100vw"
-              className="object-cover"
+              className="object-contain"
             />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="bg-white/95 px-6 py-4 shadow-lg">
-                <Image src={company.logoSrc} alt="" width={720} height={183} className="h-16 w-auto sm:h-20" />
-              </span>
-            </div>
           </Reveal>
         </div>
       </div>
