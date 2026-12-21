@@ -14,9 +14,7 @@ export function Footer() {
     // pb-28 sur mobile : le bouton WhatsApp flottant ne masque jamais le bas du pied de page
     <footer className="on-dark bg-navy pb-28 text-white sm:pb-0">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-10 lg:flex-row lg:justify-between">
-        <span className="inline-block shrink-0 rounded-md bg-white px-3 py-2">
-          <Logo className="h-12" />
-        </span>
+        <Logo light className="h-14 shrink-0" />
 
         <nav aria-label="Liens rapides">
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
