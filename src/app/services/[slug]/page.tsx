@@ -13,6 +13,13 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 
 export const dynamicParams = false;
 
+const steps = [
+  { title: "Échange", text: "Vous nous présentez votre projet par téléphone, WhatsApp ou formulaire." },
+  { title: "Étude et devis", text: "Nous étudions votre besoin et vous remettons un devis détaillé en FCFA." },
+  { title: "Réalisation", text: "Nos équipes réalisent les travaux selon le devis et les plans validés." },
+  { title: "Suivi et livraison", text: "Vous suivez l'avancement, sur place ou à distance, jusqu'à la remise du chantier." },
+] as const;
+
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.id }));
 }
@@ -54,17 +61,8 @@ export default async function ServicePage({ params }: Props) {
           <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[2fr_1fr]">
             <div>
               <p className="text-lg font-bold uppercase leading-snug text-ink sm:text-xl">{service.pitch}</p>
-              <ul className="mt-6 space-y-3">
-                {service.points.map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-slate-700">
-                    <Check className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-slate-600">
-                Zone d&apos;intervention : {company.serviceArea}. Devis détaillé en FCFA.
-              </p>
+              <p className="mt-4 leading-relaxed text-slate-600">{service.intro}</p>
+              <p className="mt-4 text-slate-600">Zone d&apos;intervention : {company.serviceArea}. Devis détaillé en FCFA.</p>
             </div>
 
             <aside className="h-fit bg-surface p-6 card-top">
@@ -93,6 +91,51 @@ export default async function ServicePage({ params }: Props) {
                 <Phone className="size-4" aria-hidden="true" /> {company.phones[0].display}
               </a>
             </aside>
+          </div>
+        </section>
+
+        <section className="bg-surface py-14 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4">
+            <h2 className="text-2xl font-extrabold uppercase text-ink">Ce que comprend ce service</h2>
+            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {service.scope.map((item) => (
+                <li key={item.title} className="bg-white p-6 shadow-sm card-top">
+                  <h3 className="flex items-center gap-2 text-base font-bold text-ink">
+                    <Check className="size-5 shrink-0 text-brand" aria-hidden="true" />
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="on-dark bg-navy py-14 text-white sm:py-20">
+          <div className="mx-auto max-w-6xl px-4">
+            <h2 className="text-2xl font-extrabold uppercase text-accent-soft">Comment nous travaillons</h2>
+            <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map((step, i) => (
+                <li key={step.title} className="border-t-4 border-accent pt-4">
+                  <span className="text-3xl font-extrabold text-white/30">0{i + 1}</span>
+                  <h3 className="mt-1 text-base font-bold">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-blue-100">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="bg-accent py-10 text-ink">
+          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 px-4 sm:flex-row sm:items-center">
+            <p className="text-xl font-extrabold uppercase sm:text-2xl">{service.title} : parlons de votre projet</p>
+            <Link
+              href={`/?projet=${encodeURIComponent(service.title)}#contact`}
+              prefetch={false}
+              className="bg-ink px-6 py-3 text-sm font-semibold uppercase text-white hover:bg-brand"
+            >
+              Demander un devis
+            </Link>
           </div>
         </section>
 
