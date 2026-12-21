@@ -62,7 +62,19 @@ export default async function ServicePage({ params }: Props) {
             <div>
               <p className="text-lg font-bold uppercase leading-snug text-ink sm:text-xl">{service.pitch}</p>
               <p className="mt-4 leading-relaxed text-slate-600">{service.intro}</p>
-              <p className="mt-4 text-slate-600">Zone d&apos;intervention : {company.serviceArea}. Devis détaillé en FCFA.</p>
+              {service.details.map((para) => (
+                <p key={para.slice(0, 24)} className="mt-4 leading-relaxed text-slate-600">{para}</p>
+              ))}
+              <h2 className="mt-8 text-xl font-extrabold uppercase text-ink">À qui s&apos;adresse ce service</h2>
+              <ul className="mt-4 space-y-2">
+                {service.who.map((w) => (
+                  <li key={w} className="flex items-start gap-3 text-slate-700">
+                    <Check className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+                    {w}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-slate-600">Zone d&apos;intervention : {company.serviceArea}. Devis détaillé en FCFA.</p>
             </div>
 
             <aside className="h-fit bg-surface p-6 card-top">
@@ -123,6 +135,23 @@ export default async function ServicePage({ params }: Props) {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className="bg-white py-14 sm:py-20">
+          <div className="mx-auto max-w-3xl px-4">
+            <h2 className="text-2xl font-extrabold uppercase text-ink">Questions fréquentes</h2>
+            <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+              {service.faq.map((item) => (
+                <details key={item.q} className="group py-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">
+                    {item.q}
+                    <span aria-hidden="true" className="text-xl text-brand transition group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-slate-600">{item.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
