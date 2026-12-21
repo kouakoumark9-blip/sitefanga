@@ -7,12 +7,12 @@ export function Hero() {
   return (
     <section id="accueil" className="relative isolate flex min-h-[30rem] items-end overflow-hidden bg-ink text-white on-dark sm:min-h-[36rem] lg:h-[calc(100svh-6rem)] lg:max-h-[48rem]">
       <Image
-        src="/images/hero-equipe.webp"
-        alt="Deux professionnels du BTP en casque et gilet de sécurité consultant un plan sur un chantier à Abidjan"
+        src="/images/hero-chantier.webp"
+        alt="Ouvriers en casque et gilet sur un chantier de construction, armatures et béton frais au premier plan"
         fill
         priority
         sizes="100vw"
-        className="-z-20 object-cover object-[50%_25%]"
+        className="-z-20 object-cover object-[65%_50%]"
       />
       {/* Voile bleuté + dégradé sombre en bas à droite : lisibilité du titre (AA) */}
       <div className="absolute inset-0 -z-10 bg-brand/25 mix-blend-multiply" aria-hidden="true" />
