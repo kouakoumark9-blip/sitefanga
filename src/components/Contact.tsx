@@ -7,11 +7,11 @@ import { SectionHeading } from "./Section";
 import { WhatsAppIcon } from "./Icons";
 
 
-export function Contact() {
+export function Contact({ heading = true }: { heading?: boolean }) {
   return (
     <section id="contact" className="bg-surface py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading title="Contacts" />
+        {heading && <SectionHeading title="Contacts" />}
 
         <div className="grid gap-8 lg:grid-cols-5">
           <Reveal className="space-y-6 lg:col-span-2" >

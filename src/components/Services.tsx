@@ -15,11 +15,11 @@ const icons: Record<ServiceId, LucideIcon> = {
 };
 
 /** Cartes photo avec bandeau bleu (intitulé + onglet biseauté avec icône). Un clic ouvre la page du service. */
-export function Services() {
+export function Services({ heading = true }: { heading?: boolean }) {
   return (
-    <section id="services" className="bg-white py-16 sm:py-24">
+    <section id="services" className={`bg-white ${heading ? "py-16 sm:py-24" : "py-12 sm:py-16"}`}>
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading title="Nos services" />
+        {heading && <SectionHeading title="Nos services" />}
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => {
             const Icon = icons[service.id];

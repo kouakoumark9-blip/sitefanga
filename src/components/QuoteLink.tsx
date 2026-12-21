@@ -6,7 +6,7 @@ import type { ProjectType } from "@/data/services";
 export const PREFILL_EVENT = "fanga:prefill-project";
 
 /**
- * Lien vers le formulaire de devis. Reste un vrai lien (#contact) sans JavaScript ;
+ * Lien vers le formulaire de devis. Reste un vrai lien (/contact/) sans JavaScript ;
  * avec JS, il préremplit en plus le type de projet.
  */
 export function QuoteLink({
@@ -22,7 +22,7 @@ export function QuoteLink({
 }) {
   return (
     <a
-      href="#contact"
+      href="/contact/"
       className={className}
       aria-label={ariaLabel}
       onClick={() => window.dispatchEvent(new CustomEvent(PREFILL_EVENT, { detail: projectType }))}

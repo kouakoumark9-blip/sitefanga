@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, Phone, X } from "lucide-react";
 import { company } from "@/data/company";
-import { navLinks, withBase } from "@/lib/site";
+import { navLinks } from "@/lib/site";
 import { Logo } from "./Logo";
 
 /** Plan de bâtiment en filigrane, à droite de l'en-tête (décoratif). */
@@ -19,6 +20,8 @@ function Blueprint() {
 /** En-tête blanc : logo à gauche, menu en majuscules, burger accessible en mobile. */
 export function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname() || "/";
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -45,7 +48,7 @@ export function Header() {
     <header className="sticky top-0 z-40 overflow-hidden bg-white shadow-sm">
       <Blueprint />
       <div className="relative mx-auto flex h-20 max-w-6xl items-center justify-between gap-6 px-4 sm:h-24">
-        <Link prefetch={false} href="/#accueil" aria-label="FANGA GROUP – retour à l'accueil" className="flex items-center">
+        <Link prefetch={false} href="/" aria-label="FANGA GROUP – retour à l'accueil" className="flex items-center">
           <Logo className="h-12 sm:h-16" />
         </Link>
 
@@ -53,9 +56,14 @@ export function Header() {
           <ul className="flex items-center gap-7">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={withBase(link.href)} className="text-sm font-bold uppercase text-ink hover:text-brand">
+                <Link
+                  prefetch={false}
+                  href={link.href}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`border-b-4 py-2 text-sm font-bold uppercase hover:text-brand ${isActive(link.href) ? "border-accent text-brand" : "border-transparent text-ink"}`}
+                >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -80,14 +88,20 @@ export function Header() {
             <ul className="divide-y divide-slate-200">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={withBase(link.href)} onClick={close} className="block px-2 py-4 text-base font-bold uppercase text-ink hover:text-brand">
+                  <Link
+                    prefetch={false}
+                    href={link.href}
+                    onClick={close}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={`block px-2 py-4 text-base font-bold uppercase hover:text-brand ${isActive(link.href) ? "text-brand" : "text-ink"}`}
+                  >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </nav>
-          <Link prefetch={false} href="/#contact" onClick={close} className="mt-6 block bg-brand px-4 py-3.5 text-center font-bold uppercase text-white">
+          <Link prefetch={false} href="/contact/" onClick={close} className="mt-6 block bg-brand px-4 py-3.5 text-center font-bold uppercase text-white">
             Demander un devis
           </Link>
           <a href={`tel:${company.phones[0].tel}`} data-track-place="menu-mobile" className="mt-3 flex items-center justify-center gap-2 border border-slate-400 px-4 py-3.5 font-semibold text-ink">

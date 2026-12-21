@@ -9,8 +9,8 @@ export const withBase = (path: string) => `${BASE_PATH}${path}`;
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
 
 export const navLinks = [
-  { href: "/#accueil", label: "Accueil" },
-  { href: "/#apropos", label: "Qui sommes-nous ?" },
-  { href: "/#services", label: "Nos services" },
-  { href: "/#contact", label: "Contacts" },
+  { href: "/", label: "Accueil" },
+  { href: "/qui-sommes-nous/", label: "Qui sommes-nous ?" },
+  { href: "/services/", label: "Nos services" },
+  { href: "/contact/", label: "Contacts" },
 ] as const;

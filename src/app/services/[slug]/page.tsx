@@ -81,7 +81,7 @@ export default async function ServicePage({ params }: Props) {
               <h2 className="text-lg font-bold text-ink">Un projet ?</h2>
               <p className="mt-2 text-sm text-slate-600">Décrivez-le-nous, nous vous répondons avec un devis.</p>
               <Link
-                href={`/?projet=${encodeURIComponent(service.title)}#contact`}
+                href={`/contact/?projet=${encodeURIComponent(service.title)}`}
                 prefetch={false}
                 className="mt-5 block bg-brand px-5 py-3 text-center text-sm font-semibold uppercase text-white hover:bg-brand-dark"
               >
@@ -159,7 +159,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 px-4 sm:flex-row sm:items-center">
             <p className="text-xl font-extrabold uppercase sm:text-2xl">{service.title} : parlons de votre projet</p>
             <Link
-              href={`/?projet=${encodeURIComponent(service.title)}#contact`}
+              href={`/contact/?projet=${encodeURIComponent(service.title)}`}
               prefetch={false}
               className="bg-ink px-6 py-3 text-sm font-semibold uppercase text-white hover:bg-brand"
             >

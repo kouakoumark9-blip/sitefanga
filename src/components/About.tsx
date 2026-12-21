@@ -1,14 +1,15 @@
 import Image from "next/image";
+import Link from "next/link";
 import { company } from "@/data/company";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./Section";
 
 /** « Qui sommes-nous ? » : texte à gauche, visuel avec logo à droite. */
-export function About() {
+export function About({ teaser = false }: { teaser?: boolean }) {
   return (
-    <section id="apropos" className="bg-white py-16 sm:py-24">
+    <section id="apropos" className={`bg-white ${teaser ? "py-16 sm:py-24" : "py-12 sm:py-16"}`}>
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading title="Qui sommes-nous ?" />
+        {teaser && <SectionHeading title="Qui sommes-nous ?" />}
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <Reveal>
             <p className="text-lg font-bold uppercase leading-snug text-ink sm:text-xl">
@@ -20,9 +21,13 @@ export function About() {
               techniques : nous accompagnons particuliers, entreprises et membres de la diaspora, de l&apos;étude au
               chantier livré, avec des devis détaillés en FCFA.
             </p>
-            <a href="#contact" className="mt-5 inline-block font-bold text-brand hover:underline">
-              Nous contacter
-            </a>
+            <Link
+              prefetch={false}
+              href={teaser ? "/qui-sommes-nous/" : "/contact/"}
+              className="mt-5 inline-block font-bold text-brand hover:underline"
+            >
+              {teaser ? "En savoir plus" : "Nous contacter"}
+            </Link>
           </Reveal>
           <Reveal delay={0.1} className="relative ml-auto aspect-[1024/991] w-full max-w-md overflow-hidden bg-white">
             <Image

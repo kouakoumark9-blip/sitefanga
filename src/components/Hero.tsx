@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -24,9 +25,9 @@ export function Hero() {
           <span className="block text-3xl sm:text-5xl lg:text-6xl">avec rigueur et expertise.</span>
         </h1>
         <div className="mt-6 flex flex-col items-end gap-3 sm:flex-row sm:justify-end">
-          <a href="#contact" className="inline-block bg-brand px-6 py-3 text-sm font-semibold uppercase hover:bg-brand-dark">
+          <Link prefetch={false} href="/contact/" className="inline-block bg-brand px-6 py-3 text-sm font-semibold uppercase hover:bg-brand-dark">
             Demander un devis
-          </a>
+          </Link>
           <a
             href={whatsappLink()}
             target="_blank"

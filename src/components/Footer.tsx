@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { company } from "@/data/company";
 import { navLinks, withBase } from "@/lib/site";
 import { Logo } from "./Logo";
@@ -20,9 +21,9 @@ export function Footer() {
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a href={withBase(l.href)} className="underline-offset-4 hover:underline">
+                <Link prefetch={false} href={l.href} className="underline-offset-4 hover:underline">
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -8,6 +8,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-20");
   return [
     { url: SITE_URL, lastModified, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/qui-sommes-nous`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/services`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     ...services.map((svc) => ({
       url: `${SITE_URL}/services/${svc.id}`,
       lastModified,
