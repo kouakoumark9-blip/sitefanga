@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { BackButton } from "./BackButton";
 
 /** Bandeau de titre des pages intérieures (fil d'Ariane + titre). */
 export function PageBanner({ title, intro }: { title: string; intro?: string }) {
   return (
     <section className="on-dark bg-navy text-white">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+        <div className="mb-5"><BackButton /></div>
         <nav aria-label="Fil d'Ariane" className="text-sm text-blue-100">
           <Link prefetch={false} href="/" className="underline-offset-4 hover:underline">
             Accueil

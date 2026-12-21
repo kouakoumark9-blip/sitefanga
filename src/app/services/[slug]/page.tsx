@@ -7,6 +7,7 @@ import { company } from "@/data/company";
 import { processSteps } from "@/data/process";
 import { services } from "@/data/services";
 import { whatsappLink } from "@/lib/whatsapp";
+import { BackButton } from "@/components/BackButton";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -48,6 +49,7 @@ export default async function ServicePage({ params }: Props) {
           <Image src={service.image} alt={service.imageAlt} fill priority sizes="100vw" className="-z-20 object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/40 to-black/20" aria-hidden="true" />
           <div className="mx-auto w-full max-w-6xl px-4 pb-10">
+            <div className="mb-5"><BackButton href="/services/" label="Retour aux services" /></div>
             <p className="text-sm font-semibold uppercase text-accent-soft">Nos services</p>
             <h1 className="mt-2 text-3xl font-extrabold uppercase drop-shadow-lg sm:text-5xl">{service.title}</h1>
           </div>
