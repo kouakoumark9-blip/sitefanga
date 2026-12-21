@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, MessageCircle, Phone } from "lucide-react";
 import { company } from "@/data/company";
+import { processSteps } from "@/data/process";
 import { services } from "@/data/services";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Header } from "@/components/Header";
@@ -13,12 +14,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 
 export const dynamicParams = false;
 
-const steps = [
-  { title: "Échange", text: "Vous nous présentez votre projet par téléphone, WhatsApp ou formulaire." },
-  { title: "Étude et devis", text: "Nous étudions votre besoin et vous remettons un devis détaillé en FCFA." },
-  { title: "Réalisation", text: "Nos équipes réalisent les travaux selon le devis et les plans validés." },
-  { title: "Suivi et livraison", text: "Vous suivez l'avancement, sur place ou à distance, jusqu'à la remise du chantier." },
-] as const;
+const steps = processSteps;
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.id }));
