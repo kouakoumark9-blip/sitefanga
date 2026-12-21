@@ -24,7 +24,7 @@ export function About() {
               Nous contacter
             </a>
           </Reveal>
-          <Reveal delay={0.1} className="relative aspect-[1024/991] overflow-hidden bg-[#dde7f5]">
+          <Reveal delay={0.1} className="relative aspect-[1024/991] overflow-hidden bg-white">
             <Image
               src="/images/equipe.webp"
               alt="L'équipe FANGA GROUP"
