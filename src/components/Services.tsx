@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Building2, ClipboardList, Construction, HardHat, Hammer, Ruler, type LucideIcon } from "lucide-react";
 import { services, type ServiceId } from "@/data/services";
-import { QuoteLink } from "./QuoteLink";
+import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./Section";
 
@@ -14,7 +14,7 @@ const icons: Record<ServiceId, LucideIcon> = {
   divers: ClipboardList,
 };
 
-/** Cartes photo avec bandeau bleu (intitulé + onglet biseauté avec icône). Un clic préremplit le devis. */
+/** Cartes photo avec bandeau bleu (intitulé + onglet biseauté avec icône). Un clic ouvre la page du service. */
 export function Services() {
   return (
     <section id="services" className="bg-white py-16 sm:py-24">
@@ -26,7 +26,7 @@ export function Services() {
             return (
               <li key={service.id}>
                 <Reveal delay={(index % 3) * 0.06}>
-                  <QuoteLink projectType={service.title} ariaLabel={`${service.title} : demander un devis`} className="group block">
+                  <Link href={`/services/${service.id}/`} prefetch={false} aria-label={`${service.title} : en savoir plus`} className="group block">
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <Image
                         src={service.image}
@@ -43,7 +43,7 @@ export function Services() {
                         <Icon className="ml-3 size-6" strokeWidth={1.5} aria-hidden="true" />
                       </span>
                     </div>
-                  </QuoteLink>
+                  </Link>
                 </Reveal>
               </li>
             );

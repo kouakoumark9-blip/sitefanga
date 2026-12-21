@@ -71,6 +71,8 @@ export function ContactForm() {
       const type = (event as CustomEvent<ProjectType>).detail;
       if (projectTypes.includes(type)) setValue("projectType", type, { shouldValidate: true });
     };
+    const fromUrl = new URLSearchParams(window.location.search).get("projet") as ProjectType | null;
+    if (fromUrl && projectTypes.includes(fromUrl)) setValue("projectType", fromUrl);
     window.addEventListener(PREFILL_EVENT, onPrefill);
     return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
   }, [setValue]);

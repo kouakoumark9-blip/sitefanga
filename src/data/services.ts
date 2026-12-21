@@ -2,6 +2,7 @@
 export const services = [
   {
     id: "construction",
+    points: ["Villas et logements", "Immeubles et bureaux", "Du gros œuvre aux finitions"],
     image: "/services/construction-batiments.webp",
     imageAlt: "Maçon montant des murs en parpaings sur un chantier de construction de bâtiment",
     title: "Construction de bâtiments",
@@ -10,6 +11,7 @@ export const services = [
   },
   {
     id: "travaux-publics",
+    points: ["Voiries", "Terrassements", "Assainissement"],
     image: "/services/travaux-publics.webp",
     imageAlt: "Pelleteuse et pose de canalisations d'assainissement dans une tranchée",
     title: "Travaux publics",
@@ -18,6 +20,7 @@ export const services = [
   },
   {
     id: "genie-civil",
+    points: ["Fondations", "Béton armé", "Ouvrages d'art"],
     image: "/services/genie-civil.webp",
     imageAlt: "Ingénieure en génie civil avec casque, gilet et plans sur un chantier",
     title: "Génie civil",
@@ -26,6 +29,7 @@ export const services = [
   },
   {
     id: "renovation",
+    points: ["Reprise de structure", "Étanchéité", "Façades"],
     image: "/services/renovation.webp",
     imageAlt: "Chantier de rénovation intérieure avec charpente apparente, gravats et échafaudage",
     title: "Réhabilitation et rénovation",
@@ -34,6 +38,7 @@ export const services = [
   },
   {
     id: "etudes",
+    points: ["Plans", "Métrés", "Estimations en FCFA"],
     image: "/services/etudes-techniques.webp",
     imageAlt: "Équipe de chantier étudiant des plans posés sur une table, casque jaune à côté",
     title: "Études techniques",
@@ -42,6 +47,7 @@ export const services = [
   },
   {
     id: "divers",
+    points: ["Toute demande liée au BTP", "Étude de votre besoin", "Devis sur demande"],
     image: "/services/divers.webp",
     imageAlt: "Ouvrier casqué posant des hourdis et des armatures sur une dalle en chantier",
     title: "Divers",
